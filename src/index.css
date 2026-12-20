@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "The Nautigal", cursive;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #faf6ee;
+  color: #1c2420;
+}
+
+body {
+  background-color: #faf6ee;
+  color: #1c2420;
+  overflow-x: hidden;
+}
+
+@keyframes mairaMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-maira-marquee {
+  display: flex;
+  width: max-content;
+  animation: mairaMarquee 34s linear infinite;
+}
+
+.animate-maira-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes sceneProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-scene-progress {
+  transform-origin: left;
+  animation: sceneProgress 5.5s linear infinite;
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide {
+  animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
