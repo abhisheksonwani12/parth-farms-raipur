@@ -19,6 +19,18 @@ export default function App() {
     setIsMenuOpen(false);
   };
 
+  // Lock background page scroll when Menu or Reserve drawer is open
+  useEffect(() => {
+    if (isMenuOpen || isReserveOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen, isReserveOpen]);
+
   // Buttery requestAnimationFrame lerp smoothing for 5-chapter scroll flow & gallery flow
   useEffect(() => {
     let rafId = null;
@@ -159,12 +171,22 @@ export default function App() {
         </div>
       </header>
 
-      {/* SILKY 5-SCREEN SCROLL-FLOW HERO */}
+      {/* SILKY 5-SCREEN SCROLL-FLOW HERO WITH CHAPTER SCROLL LOCKS */}
       <section
         id="top"
         ref={heroContainerRef}
-        className="relative h-[420vh] bg-[#16352E]"
+        className="relative h-[500vh] bg-[#16352E]"
       >
+        {/* Invisible 100vh snap-lock anchors for each of the 5 chapters */}
+        {CHAPTERS.map((ch, idx) => (
+          <div
+            key={`snap-${ch.id}`}
+            style={{ top: `${idx * 100}vh` }}
+            className="pointer-events-none absolute inset-x-0 h-screen snap-start snap-always"
+            aria-hidden="true"
+          />
+        ))}
+
         <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#16352E]">
           {/* 5 Smoothly Crossfading Architectural Scenes */}
           {CHAPTERS.map((ch, idx) => (

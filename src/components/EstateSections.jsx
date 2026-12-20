@@ -87,8 +87,8 @@ export default function EstateSections({ onOpenReserve, scrollY = 0 }) {
         </div>
       </div>
 
-      {/* SECTION 1: THE GROUNDS (Slop-free) */}
-      <section id="grounds" className="scroll-mt-20 py-24 sm:py-32 px-6 sm:px-12">
+      {/* SECTION 1: THE GROUNDS (Slop-free, snap-locked) */}
+      <section id="grounds" className="snap-start scroll-mt-20 py-24 sm:py-32 px-6 sm:px-12">
         <div className="max-w-7xl mx-auto">
           <Reveal className="text-center max-w-xl mx-auto mb-12">
             <p className="text-[11px] tracking-[0.3em] uppercase text-[#A86F40] mb-3 font-medium">
@@ -177,7 +177,7 @@ export default function EstateSections({ onOpenReserve, scrollY = 0 }) {
       {/* SECTION 2: INTERACTIVE GATHERINGS SHOWCASE (Hover-Preview Split — No Cluttered Card Grid!) */}
       <section
         id="celebrations"
-        className="scroll-mt-20 py-24 sm:py-32 px-6 sm:px-12 bg-[#16352E] text-[#FAF6EE]"
+        className="snap-start scroll-mt-20 py-24 sm:py-32 px-6 sm:px-12 bg-[#16352E] text-[#FAF6EE]"
       >
         <div className="max-w-7xl mx-auto">
           <Reveal className="mb-14">
@@ -261,7 +261,7 @@ export default function EstateSections({ onOpenReserve, scrollY = 0 }) {
       <section
         id="gallery"
         ref={galleryRef}
-        className="scroll-mt-20 py-24 sm:py-32 overflow-hidden bg-[#FAF6EE]"
+        className="snap-start scroll-mt-20 py-24 sm:py-32 overflow-hidden bg-[#FAF6EE]"
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-12 mb-12">
           <Reveal>
@@ -308,7 +308,7 @@ export default function EstateSections({ onOpenReserve, scrollY = 0 }) {
       </section>
 
       {/* SECTION 4: HOST YOUR NEXT GATHERING WITH MINIMAL GENERATED GRAPHIC BG */}
-      <section className="relative py-24 sm:py-32 px-6 sm:px-12 bg-[#16352E] text-[#FAF6EE] overflow-hidden">
+      <section className="snap-start relative py-24 sm:py-32 px-6 sm:px-12 bg-[#16352E] text-[#FAF6EE] overflow-hidden">
         <img
           src="/images/cta-bg.jpg"
           alt=""

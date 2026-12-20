@@ -8,6 +8,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
   font-family: var(--font-sans);
   background-color: #faf6ee;
   color: #1c2420;
